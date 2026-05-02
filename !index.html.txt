@@ -1,0 +1,447 @@
+<!index.html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Digital Two Folds | Servicios Digitales</title>
+    <!-- Font Awesome 6 (gratuito para iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* ========= HEADER CON LOGO Y NOMBRE ========= */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eef2ff;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+        }
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1E2B6E, #2c3fa5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .brand-tag {
+            color: #4b5563;
+            font-weight: 500;
+            background: #eef2ff;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        /* Hero mantenemos estilo pero con brand visible */
+        .hero {
+            text-align: center;
+            padding: 1.5rem 0 0.8rem;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #1E2B6E, #3b4fb0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #334155;
+            margin-top: 0.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tabla de servicios - SIN columna Cliente y SIN botones Elegir */
+        .services-section {
+            margin: 2rem 0;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+        .services-table th {
+            background: #1e293b;
+            color: white;
+            padding: 1rem 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .services-table td {
+            padding: 1rem 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .services-table tr:last-child td {
+            border-bottom: none;
+        }
+        .service-name {
+            font-weight: 700;
+            color: #0f172a;
+            text-align: left;
+            background-color: #fef9e3;
+        }
+        .badge-area {
+            background: #e6f0ff;
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .price-range {
+            font-family: monospace;
+            font-weight: 500;
+            color: #0f3b2c;
+        }
+
+        /* Panel de cotización */
+        .quote-panel {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+        .quote-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .quote-header i {
+            font-size: 2rem;
+            color: #2563eb;
+        }
+        .quote-header h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .selection-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+        .service-selector {
+            flex: 2;
+            min-width: 250px;
+        }
+        .service-selector label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        #serviceDropdown {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #cbd5e1;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            background: #ffffff;
+            transition: 0.2s;
+        }
+        #serviceDropdown:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+        .price-detail {
+            flex: 1;
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 28px;
+        }
+        .price-detail span {
+            font-weight: 500;
+            color: #475569;
+        }
+        .price-detail .final-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f3b2c;
+            font-family: monospace;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(37,211,102,0.3);
+        }
+        .btn-whatsapp:hover {
+            background: #20b859;
+            transform: scale(1.02);
+        }
+        .by-client {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* Sección de contacto extra */
+        .contact-direct {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #eef2ff;
+            border-radius: 1.5rem;
+            padding: 1rem 2rem;
+            margin-top: 2rem;
+        }
+        .contact-text {
+            font-weight: 500;
+        }
+        .whatsapp-btn-large {
+            background: #075E54;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .whatsapp-btn-large:hover {
+            background: #0b6b5c;
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #5b6e8c;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .brand-name {
+                font-size: 1.5rem;
+            }
+            .logo-img {
+                width: 48px;
+                height: 48px;
+            }
+            .quote-panel {
+                padding: 1.5rem;
+            }
+            .selection-area {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER CON LOGO Y NOMBRE: Digital Two Folds -->
+    <div class="brand-header">
+        <div class="logo-area">
+            <!-- Logo: se muestra la imagen proporcionada "Digital Two Folds.png" (base64 embebido) -->
+            <img class="logo-img" src="data:image/png;base64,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" alt="Digital Two Folds Logo">
+            <div>
+                <div class="brand-name">Digital Two Folds</div>
+                <div class="brand-tag"><i class="fas fa-rocket"></i> Innovación & Diseño</div>
+            </div>
+        </div>
+        <div class="contact-mini">
+            <i class="fas fa-phone-alt"></i> +506 89646382
+        </div>
+    </div>
+
+    <!-- Hero section con el nombre visible nuevamente como refuerzo -->
+    <div class="hero">
+        <h1>Soluciones <span>Digital Two Folds</span></h1>
+        <p>Diseño web profesional + identidad visual de alto impacto · Cotiza tu proyecto en segundos</p>
+    </div>
+
+    <!-- Tabla de servicios SIN columna Cliente y SIN botones Elegir -->
+    <div class="services-section">
+        <table class="services-table">
+            <thead>
+                <tr><th>Servicio</th><th>Área</th><th>Rango de Precio</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="service-name"><i class="fas fa-code"></i> Diseño de página web sencilla</td><td><span class="badge-area">💻 Programación</span></td><td class="price-range">$50,000 - $150,000</td></tr>
+                <tr><td class="service-name"><i class="fas fa-laptop-code"></i> Diseño de página web Profesional</td><td><span class="badge-area">💻 Programación</span></td><td class="price-range">$150,000 - $400,000</td></tr>
+                <tr><td class="service-name"><i class="fas fa-paint-brush"></i> Diseño de logo sencillo</td><td><span class="badge-area">🎨 Diseño Gráfico</span></td><td class="price-range">$9,000 - $30,000</td></tr>
+                <tr><td class="service-name"><i class="fas fa-palette"></i> Diseño de logo completo (Colores, tipografías, identidad)</td><td><span class="badge-area">🎨 Diseño Gráfico</span></td><td class="price-range">$70,000 - $180,000</td></tr>
+                <tr><td class="service-name"><i class="fas fa-image"></i> Diseño de posts / Redes (Solo 1 und)</td><td><span class="badge-area">🎨 Diseño Gráfico</span></td><td class="price-range">$2,200 - $6,000</td></tr>
+                <tr><td class="service-name"><i class="fas fa-calendar-alt"></i> Diseño de posts / Redes (Mensual)</td><td><span class="badge-area">🎨 Diseño Gráfico</span></td><td class="price-range"><strong>$70,000 fijo</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Panel de cotización -->
+    <div class="quote-panel" id="quotePanel">
+        <div class="quote-header">
+            <i class="fas fa-calculator"></i>
+            <h2>Cotiza tu servicio</h2>
+        </div>
+        <div class="selection-area">
+            <div class="service-selector">
+                <label for="serviceDropdown"><i class="fas fa-list-ul"></i> Selecciona un servicio:</label>
+                <select id="serviceDropdown">
+                    <option value="web_sencilla">🌐 Diseño web sencilla ($50,000 - $150,000)</option>
+                    <option value="web_profesional">🚀 Diseño web Profesional ($150,000 - $400,000)</option>
+                    <option value="logo_sencillo">🖌️ Logo sencillo ($9,000 - $30,000)</option>
+                    <option value="logo_completo">🎨 Logo completo identidad ($70,000 - $180,000)</option>
+                    <option value="post_unitario">📸 Post redes (1 unidad) ($2,200 - $6,000)</option>
+                    <option value="post_mensual">📅 Post redes (Mensual) ($70,000 fijo)</option>
+                </select>
+            </div>
+            <div class="price-detail">
+                <span><i class="fas fa-dollar-sign"></i> Rango estimado / Precio:</span>
+                <div class="final-price" id="precioMostrado">$50,000 - $150,000</div>
+                <span id="costoTotalDetalle" style="font-size:0.8rem;">Costo total referencial</span>
+            </div>
+            <div>
+                <button class="btn-whatsapp" id="whatsappCotizarBtn"><i class="fab fa-whatsapp"></i> Cotizar por WhatsApp</button>
+            </div>
+        </div>
+        <div class="by-client">
+            <i class="fas fa-user-check"></i> Asesoría personalizada: nuestro equipo te guiará en el precio exacto según necesidades.
+        </div>
+    </div>
+
+    <!-- Contacto directo con número -->
+    <div class="contact-direct">
+        <div class="contact-text">
+            <i class="fas fa-headset"></i> <strong>¿Necesitas hablar ya?</strong> Escríbenos directamente para más detalles.
+        </div>
+        <a href="https://wa.me/50689646382?text=Hola%2C%20me%20interesa%20sus%20servicios%20digitales%20de%20Digital%20Two%20Folds." 
+           class="whatsapp-btn-large" target="_blank">
+            <i class="fab fa-whatsapp fa-lg"></i> Contáctanos +506 89646382
+        </a>
+    </div>
+    <footer>
+        <i class="far fa-copyright"></i> Digital Two Folds — Diseño Web & Branding · Precios referenciales
+    </footer>
+</div>
+
+<script>
+    // Base de datos de servicios con rangos de precio y costo total
+    const serviciosData = {
+        web_sencilla: { nombre: "Diseño de página web sencilla", area: "Programación", precio_min: 50000, precio_max: 150000, costo_min: 50001, costo_max: 150000, textoRango: "$50,000 - $150,000" },
+        web_profesional: { nombre: "Diseño de página web Profesional", area: "Programación", precio_min: 150000, precio_max: 400000, costo_min: 150001, costo_max: 400000, textoRango: "$150,000 - $400,000" },
+        logo_sencillo: { nombre: "Diseño de logo sencillo", area: "Diseño Gráfico", precio_min: 9000, precio_max: 30000, costo_min: 9001, costo_max: 30000, textoRango: "$9,000 - $30,000" },
+        logo_completo: { nombre: "Diseño de logo completo (Colores, tipografías, identidad)", area: "Diseño Gráfico", precio_min: 70000, precio_max: 180000, costo_min: 70001, costo_max: 180000, textoRango: "$70,000 - $180,000" },
+        post_unitario: { nombre: "Diseño de posts / Redes (Solo 1 und)", area: "Diseño Gráfico", precio_min: 2200, precio_max: 6000, costo_min: 2201, costo_max: 6000, textoRango: "$2,200 - $6,000" },
+        post_mensual: { nombre: "Diseño de posts / Redes (Mensual)", area: "Diseño Gráfico", precio_min: 70000, precio_max: 70000, costo_min: 70000, costo_max: 70000, textoRango: "$70,000 (precio fijo)" }
+    };
+
+    const serviceDropdown = document.getElementById('serviceDropdown');
+    const precioMostradoSpan = document.getElementById('precioMostrado');
+    const costoTotalDetalleSpan = document.getElementById('costoTotalDetalle');
+    const whatsappBtn = document.getElementById('whatsappCotizarBtn');
+
+    function actualizarCotizacion(servicioKey) {
+        const servicio = serviciosData[servicioKey];
+        if (!servicio) return;
+        let textoPrecio = (servicioKey === 'post_mensual') ? "$70,000 (precio fijo)" : `$${servicio.precio_min.toLocaleString()} - $${servicio.precio_max.toLocaleString()}`;
+        precioMostradoSpan.innerHTML = textoPrecio;
+        let textoCosto = (servicioKey === 'post_mensual') ? `💰 Costo total: $${servicio.costo_min.toLocaleString()} (incluye diseño mensual)` : `💰 Costo total estimado: $${servicio.costo_min.toLocaleString()} - $${servicio.costo_max.toLocaleString()}`;
+        costoTotalDetalleSpan.innerHTML = textoCosto;
+    }
+
+    serviceDropdown.addEventListener('change', (e) => actualizarCotizacion(e.target.value));
+
+    function generarMensajeWhatsApp() {
+        const selectedKey = serviceDropdown.value;
+        const servicio = serviciosData[selectedKey];
+        if (!servicio) return "Hola, me interesa un servicio de Digital Two Folds.";
+        let rangoPrecio = (selectedKey === 'post_mensual') ? `$${servicio.precio_min.toLocaleString()} (fijo mensual)` : `$${servicio.precio_min.toLocaleString()} - $${servicio.precio_max.toLocaleString()}`;
+        let costoTxt = (selectedKey === 'post_mensual') ? `$${servicio.costo_min.toLocaleString()}` : `$${servicio.costo_min.toLocaleString()} - $${servicio.costo_max.toLocaleString()}`;
+        return `Hola, soy cliente de *Digital Two Folds*. Me interesa el servicio: *${servicio.nombre}*%0AÁrea: ${servicio.area}%0ARango de precio: ${rangoPrecio}%0ACosto total referencial: ${costoTxt}%0AMe encantaría recibir más información y cotización personalizada. ¡Gracias!`;
+    }
+
+    whatsappBtn.addEventListener('click', () => {
+        const mensajeCodificado = generarMensajeWhatsApp();
+        window.open(`https://wa.me/50689646382?text=${mensajeCodificado}`, '_blank');
+    });
+
+    // Inicializar con la primera opción
+    actualizarCotizacion('web_sencilla');
+</script>
+</body>
+</html>
